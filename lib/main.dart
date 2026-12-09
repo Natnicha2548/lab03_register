@@ -32,6 +32,27 @@ class _RegisterPageState extends State<RegisterPage> {
   //   four TextEditingControllers: _name, _id, _email, _year
   //   int _count = 0;
   // and a dispose() that disposes the four controllers, then super.dispose().
+  // [แก้ใน Step 3] เก็บ state ของฟอร์มไว้ใน State เพื่อไม่ให้สร้างใหม่ทุกครั้งที่ build()
+  // กุญแจสำหรับอ้างอิง FormState เพื่อเรียก validate() ตรวจทุกช่องพร้อมกัน
+  final _formKey = GlobalKey<FormState>();
+
+  // สร้าง TextEditingController แยก 1 ตัวต่อ 1 ช่องกรอก
+  final _name = TextEditingController();
+  final _id = TextEditingController();
+  final _email = TextEditingController();
+  final _year = TextEditingController();
+
+  // ตัวนับจำนวนการลงทะเบียนที่สำเร็จ เริ่มต้นที่ 0
+  int _count = 0;
+
+  // [แก้ใน Step 3] คืนทรัพยากรของ controller ทั้ง 4 ตัวเมื่อหน้านี้ถูกทำลาย แล้วเรียก super.dispose()
+  @override
+  void dispose() {
+    for (final c in [_name, _id, _email, _year]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
 
   // TODO(Step 5): write _register():
   //   1. if (!_formKey.currentState!.validate()) return;
@@ -51,7 +72,8 @@ class _RegisterPageState extends State<RegisterPage> {
     //   SizedBox(16), Text('Registered: $_count')
     // (add the import of validators.dart at the top first.)
     return Scaffold(
-      appBar: AppBar(title: const Text('Lab L3 · [ID]')),
+      // [แก้ใน Step 3] เปลี่ยน [ID] เป็นรหัสนักศึกษาของคุณจริง (เช่น 'Lab L3 · 67103556')
+      appBar: AppBar(title: const Text('Lab L3 · 67103556')),
       body: const Center(child: Text('TODO: Steps 3–5')),
     );
   }
