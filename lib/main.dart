@@ -7,6 +7,8 @@
 import 'package:flutter/material.dart';
 
 // TODO(Step 4): import 'validators.dart';
+// [แก้ใน Step 4] import ไฟล์ validators.dart เพื่อนำฟังก์ชัน validator มาใช้กับ TextFormField
+import 'validators.dart';
 
 void main() => runApp(const RegisterApp());
 
@@ -74,7 +76,59 @@ class _RegisterPageState extends State<RegisterPage> {
     return Scaffold(
       // [แก้ใน Step 3] เปลี่ยน [ID] เป็นรหัสนักศึกษาของคุณจริง (เช่น 'Lab L3 · 67103556')
       appBar: AppBar(title: const Text('Lab L3 · 67103556')),
-      body: const Center(child: Text('TODO: Steps 3–5')),
+      // [แก้ใน Step 4] สร้าง Form ผูกกับ _formKey และใช้ ListView เพื่อให้เลื่อนได้ตอนคีย์บอร์ดเปิด
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            // ช่อง Name เชื่อมกับ _name และส่งชื่อฟังก์ชัน validateName แบบไม่มี ()
+            TextFormField(
+              controller: _name,
+              decoration: const InputDecoration(labelText: 'Name'),
+              validator: validateName,
+            ),
+            const SizedBox(height: 12),
+
+            // ช่อง Student ID เชื่อมกับ _id และส่งชื่อฟังก์ชัน validateStudentId
+            TextFormField(
+              controller: _id,
+              decoration: const InputDecoration(labelText: 'Student ID'),
+              keyboardType: TextInputType.number,
+              validator: validateStudentId,
+            ),
+            const SizedBox(height: 12),
+
+            // ช่อง Email เชื่อมกับ _email และส่งชื่อฟังก์ชัน validateEmail
+            TextFormField(
+              controller: _email,
+              decoration: const InputDecoration(labelText: 'Email'),
+              keyboardType: TextInputType.emailAddress,
+              validator: validateEmail,
+            ),
+            const SizedBox(height: 12),
+
+            // ช่อง Year เชื่อมกับ _year และส่งชื่อฟังก์ชัน validateYear
+            TextFormField(
+              controller: _year,
+              decoration: const InputDecoration(labelText: 'Year'),
+              keyboardType: TextInputType.number,
+              validator: validateYear,
+            ),
+            const SizedBox(height: 16),
+
+            // [แก้ใน Step 4 - Checkpoint 1 ชั่วคราว] เรียก validate() ตรงๆ เพื่อดูข้อความ error สีแดง
+            FilledButton(
+              onPressed: () => _formKey.currentState!.validate(),
+              child: const Text('Register'),
+            ),
+            const SizedBox(height: 16),
+
+            // แสดงจำนวนที่ลงทะเบียนสำเร็จ (เริ่มต้นที่ 0)
+            Text('Registered: $_count'),
+          ],
+        ),
+      ),  
     );
   }
 }
