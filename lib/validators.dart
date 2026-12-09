@@ -43,7 +43,7 @@ String? validateStudentId(String? value) {
   if (!_digits.hasMatch(text)) return 'Digits only';
 
   // ลำดับที่ 3 (ความยาว): ถ้าน้อยกว่า 7 หรือมากกว่า 10 คืน 'Must be 7-10 digits'
-  if (text.length < 7 || text.length > 10) return 'Must be 7-10 digits';
+  if (text.length < 7 || text.length > 10) return 'Must be 7–10 digits';
 
   // ผ่านทุกเงื่อนไข คืน null
   return null; // placeholder
@@ -82,7 +82,7 @@ String? validateYear(String? value) {
   if (year == null) return 'Numbers only';
 
   // ลำดับที่ 3 (ขอบเขต 1–8): ขอบอยู่ที่ 0/1 และ 8/9 หากอยู่นอกช่วง 1..8 คืน 'Must be 1-8'
-  if (year < 1 || year > 8) return 'Must be 1-8';
+  if (year < 1 || year > 8) return 'Must be 1–8';
 
   // ผ่านทุกเงื่อนไข คืน null
   return null; // placeholder

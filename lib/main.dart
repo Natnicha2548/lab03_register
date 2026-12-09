@@ -63,6 +63,28 @@ class _RegisterPageState extends State<RegisterPage> {
   //   4. show SnackBar(content: Text('Registered: $name ($id)'))
   //   5. clear the four controllers
   // Then delete the `skip:` in test/register_page_test.dart.
+  // [แก้ใน Step 5] จัดการ event ตอนกด Register ตามลำดับ validate → setState → SnackBar → ล้างช่อง
+  void _register() {
+    // 1. ตรวจทุกช่องใน Form ถ้าไม่ผ่านให้หยุดทันที (ไม่เพิ่มตัวนับ ไม่แสดง SnackBar ไม่ล้างช่อง)
+    if (!_formKey.currentState!.validate()) return;
+
+    // 2. อ่านค่า name และ id โดยตัดช่องว่างหัว-ท้ายด้วย .trim() (ตรงกับ AC2)
+    final name = _name.text.trim();
+    final id = _id.text.trim();
+
+    // 3. เพิ่มตัวนับภายใน setState เพื่อให้หน้าจอ rebuild แล้วแสดงเลขที่อัปเดต
+    setState(() => _count++);
+
+    // 4. แสดง SnackBar แจ้งผลด้วยชื่อและรหัสที่ trim แล้ว
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Registered: $name ($id)')),
+    );
+
+    // 5. ล้างข้อมูลในช่องกรอกทั้ง 4 ช่องให้ว่างหลังลงทะเบียนสำเร็จ (ตรงกับ AC6)
+    for (final c in [_name, _id, _email, _year]) {
+      c.clear();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -117,14 +139,14 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
             const SizedBox(height: 16),
 
-            // [แก้ใน Step 4 - Checkpoint 1 ชั่วคราว] เรียก validate() ตรงๆ เพื่อดูข้อความ error สีแดง
+            // [แก้ใน Step 5] เปลี่ยนจาก validate ตรงๆ มาเรียก _register แทน
             FilledButton(
-              onPressed: () => _formKey.currentState!.validate(),
+              onPressed: _register,
               child: const Text('Register'),
             ),
             const SizedBox(height: 16),
 
-            // แสดงจำนวนที่ลงทะเบียนสำเร็จ (เริ่มต้นที่ 0)
+            // แสดงจำนวนการลงทะเบียนที่สำเร็จ
             Text('Registered: $_count'),
           ],
         ),
