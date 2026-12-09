@@ -9,6 +9,9 @@
 // Regex สำหรับตรวจว่ามีเฉพาะตัวเลข 0-9 อย่างน้อย 1 ตัวขึ้นไป
 final RegExp _digits = RegExp(r'^\d+$');
 
+// Regex สำหรับตรวจรูปแบบอีเมลเบื้องต้น: มีข้อความ@ข้อความ.ข้อความ และไม่มีช่องว่าง
+final RegExp _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
 // TODO(Step 1) · AC1: empty → 'Required' · longer than 50 → 'Max 50 characters'
 // [แก้ใน Step 1] · AC1: ว่าง → 'Required' · ยาวเกิน 50 → 'Max 50 characters'
 String? validateName(String? value) {
@@ -48,12 +51,39 @@ String? validateStudentId(String? value) {
 
 // TODO(Step 2) · AC4: empty → 'Required' · does not match
 // RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$') → 'Invalid email'
+// [แก้ใน Step 2] · AC4: ว่าง → 'Required' · ไม่ตรงรูปแบบอีเมล → 'Invalid email'
 String? validateEmail(String? value) {
+  // ตัดช่องว่างหัว-ท้ายก่อนเสมอ หากเป็น null ให้เป็นสตริงว่าง ''
+  final text = value?.trim() ?? '';
+
+  // 1. ตรวจว่าว่างไหม
+  if (text.isEmpty) return 'Required';
+
+  // 2. ตรวจรูปแบบอีเมลว่ามี @ และ . และไม่มีช่องว่างไหม
+  if (!_email.hasMatch(text)) return 'Invalid email';
+
+  // ผ่านทุกเงื่อนไข คืน null
   return null; // placeholder
 }
 
 // TODO(Step 2) · AC5: empty → 'Required' · int.tryParse(text) is null →
 // 'Numbers only' · outside 1–8 → 'Must be 1–8'
+// [แก้ใน Step 2] · AC5: ว่าง → 'Required' · แปลงเป็น int ไม่ได้ → 'Numbers only'
+// · อยู่นอกช่วง 1–8 → 'Must be 1-8'
 String? validateYear(String? value) {
+  // ตัดช่องว่างหัว-ท้ายก่อนเสมอ หากเป็น null ให้เป็นสตริงว่าง ''
+  final text = value?.trim() ?? '';
+
+  // ลำดับที่ 1 (ว่าง): ถ้าว่างคืน 'Required'
+  if (text.isEmpty) return 'Required';
+
+  // ลำดับที่ 2 (รูปแบบตัวเลข): ใช้ int.tryParse เพื่อไม่ให้แอป crash ถ้าไม่ใช่ตัวเลข
+  final year = int.tryParse(text);
+  if (year == null) return 'Numbers only';
+
+  // ลำดับที่ 3 (ขอบเขต 1–8): ขอบอยู่ที่ 0/1 และ 8/9 หากอยู่นอกช่วง 1..8 คืน 'Must be 1-8'
+  if (year < 1 || year > 8) return 'Must be 1-8';
+
+  // ผ่านทุกเงื่อนไข คืน null
   return null; // placeholder
 }
